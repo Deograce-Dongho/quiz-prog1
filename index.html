@@ -88,25 +88,25 @@ details.mob{display:none}
 .pre #pre{display:flex;flex-direction:column;gap:clamp(20px,6vh,64px);min-height:calc(100svh - 150px)}
 .pre header{display:none}
 body.pre{background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
-.prebar{width:100%;max-width:440px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
-.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--card);border:1px solid var(--line);color:var(--acc)}
-.pill{font:12px 'Geist Mono',monospace;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--mute);white-space:nowrap}
-#intro{width:100%;max-width:440px;margin:auto}
-#intro h2{margin:0 0 6px;font-size:28px;line-height:1.15;letter-spacing:-.01em}
-#intro .sub{margin:0 0 18px;color:var(--mute);font-size:15px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-bottom:16px}
-.st{background:light-dark(#f3f4f6,#2b2d31);border-radius:10px;padding:12px}
-.sl{display:flex;justify-content:space-between;align-items:center;font:12px 'Geist Mono',monospace;color:var(--mute);margin-bottom:6px}
+.prebar{width:100%;max-width:700px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:clamp(17px,2.4vw,21px)}
+.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--card);border:1px solid var(--line);color:var(--acc)}
+.pill{font:14px 'Geist Mono',monospace;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--mute);white-space:nowrap}
+#intro{width:100%;max-width:700px;margin:auto}
+#intro h2{margin:0 0 8px;font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.01em}
+#intro .sub{margin:0 0 24px;color:var(--mute);font-size:clamp(16px,2.2vw,18px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:14px;margin-bottom:22px}
+.st{background:light-dark(#f3f4f6,#2b2d31);border-radius:12px;padding:clamp(14px,2.2vw,20px)}
+.sl{display:flex;justify-content:space-between;align-items:center;font:14px 'Geist Mono',monospace;color:var(--mute);margin-bottom:8px}.sl svg{width:20px;height:20px}
 .sl svg{color:var(--acc)}
-.st b{display:block;font-size:22px;line-height:1.1;font-weight:700}
-.st small{display:block;margin-top:4px;font-size:12px;color:var(--mute)}
-.rules{list-style:none;margin:0 0 16px;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
-.rules li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45}
-.rules svg{flex:none;margin-top:2px;color:var(--acc)}
-.types{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:20px;font:12px 'Geist Mono',monospace;color:var(--mute)}
-.types code{background:light-dark(#f3f4f6,#2b2d31);border-radius:6px;padding:4px 9px;font-weight:600;color:var(--ink);font-size:12px}
-#intro .btn{width:100%;display:flex;justify-content:center;align-items:center;gap:8px;color:#111;font-size:15px;min-height:50px}
+.st b{display:block;font-size:clamp(24px,4vw,32px);line-height:1.1;font-weight:700}
+.st small{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+.rules{list-style:none;margin:0 0 16px;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:14px}
+.rules li{display:flex;gap:12px;align-items:flex-start;font-size:clamp(15px,2vw,17px);line-height:1.5}
+.rules svg{flex:none;width:22px;height:22px;margin-top:2px;color:var(--acc)}
+.types{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:26px;font:14px 'Geist Mono',monospace;color:var(--mute)}
+.types code{background:light-dark(#f3f4f6,#2b2d31);border-radius:8px;padding:6px 12px;font-weight:600;color:var(--ink);font-size:14px}
+#intro .btn{width:100%;display:flex;justify-content:center;align-items:center;gap:8px;color:#111;font-size:18px;min-height:60px;border-radius:12px}#intro .btn svg{width:18px;height:18px}#intro .qb{padding:clamp(22px,4vw,40px)}.logo svg{width:22px;height:22px}
 footer::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:middle}
 .pre footer{text-align:center}
 .pre .timer,.pre .layout,.pre .scorebox{display:none}
