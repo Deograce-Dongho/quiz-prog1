@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><title>Quiz Programmieren I</title>
-<meta name="claude:search" content="Interaktives Übungsquiz zu Programmieren I (Java) mit 36 Fragen: Multiple Choice, Lückentext und Ausgabe-Fragen mit Punkten nach Schwierigkeit. Links eine Fragenliste nach Kapiteln mit Status und Punkten, rechts die aktuelle Frage. Nach jeder Antwort Richtig oder Falsch mit Erklärung, Zeitlimit von 45 Minuten mit Countdown, Quiz lässt sich selbst beenden und neu starten. Am Ende Bestanden ab 50 Punkten mit Konfetti. Ähnlich wie ein Moodle- oder Lernplattform-Quiz.">
+<meta name="claude:search" content="Interaktives Übungsquiz zu Programmieren I (Java) mit 36 Fragen: Multiple Choice, Lückentext und Ausgabe-Fragen mit Punkten nach Schwierigkeit. Startseite mit Erklärung, Fragen in zufälliger Reihenfolge, links eine Fragenliste mit Status und Punkten, rechts die aktuelle Frage. Antworten zählen erst nach Antwort speichern, Richtig oder Falsch mit Erklärung, Zeitlimit von 45 Minuten mit Countdown ab Quiz starten, Bestanden ab 50 Punkten mit Konfetti. Für Handy optimiert, ähnlich wie ein Moodle-Quiz.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +14,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-
 .wrap{max-width:1180px;margin:0 auto}
 header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-bottom:20px}
 header h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.02em}
-header p{margin:0;color:var(--mute);max-width:56ch}
 .scorebox{text-align:right}
 .big{font:600 clamp(34px,6vw,52px)/1 'Geist Mono',monospace}
 .big small{font-size:.42em;color:var(--mute)}
@@ -25,8 +24,6 @@ header p{margin:0;color:var(--mute);max-width:56ch}
 .side h3{margin:0 8px 10px;font-size:20px;font-weight:600}
 .track{height:8px;background:var(--line);border-radius:4px;overflow:hidden;display:flex;margin:0 8px 14px}
 .track i{display:block;height:100%}.track .g{background:var(--ok)}.track .r{background:var(--bad)}
-.grp{margin-bottom:8px}
-.grp>div{font-size:12px;font-weight:600;color:var(--mute);margin:10px 8px 4px;display:flex;justify-content:space-between}
 .it{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:transparent;color:var(--ink);text-align:left;padding:7px 8px;border-radius:8px;font:15px/1.3 Geist,sans-serif;cursor:pointer;min-height:40px}
 .it:hover{background:var(--code)}
 .it[aria-current=true]{background:var(--cur);font-weight:600}
@@ -50,6 +47,7 @@ code{font-family:'Geist Mono',monospace;font-size:.92em;background:var(--code);p
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:12px 14px;font:16px/1.45 Geist,sans-serif;cursor:pointer;min-height:48px}
 .opt:hover:not(:disabled){border-color:var(--ink)}
 .opt b{font:600 14px 'Geist Mono',monospace;color:var(--mute);flex:none;padding-top:2px}
+.opt.sel{border-color:var(--acc);background:var(--cur);box-shadow:inset 0 0 0 1px var(--acc)}
 .opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
 .opt:disabled{cursor:default}
 .gap{display:flex;gap:8px;flex-wrap:wrap}
@@ -83,6 +81,13 @@ footer{color:var(--mute);font-size:13px}
 .timer .btn{min-height:44px;padding:10px 16px;font-size:15px}
 .closed{background:var(--code);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:15px;color:var(--mute)}
 details.mob{display:none}
+#intro{display:none;max-width:720px;margin:0 auto}
+#intro h2{margin:0 0 10px;font-size:26px}
+#intro p{margin:0 0 14px;color:var(--mute)}
+#intro ul{margin:0 0 22px;padding-left:20px}#intro li{margin-bottom:6px}
+#intro .btn{width:100%;font-size:18px;min-height:54px}
+.pre #intro{display:block}
+.pre .timer,.pre .layout,.pre .scorebox{display:none}
 @media(max-width:820px){
  .layout{grid-template-columns:minmax(0,1fr)}
  .side{position:static;max-height:none}
@@ -92,17 +97,34 @@ details.mob{display:none}
  details.mob[open] .side{display:block;margin-top:10px}
  details.mob summary{list-style:none;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:600;min-height:48px;display:flex;justify-content:space-between;align-items:center}
  details.mob summary::-webkit-details-marker{display:none}
+ header{margin-bottom:12px}
+ .timer{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin-bottom:14px}
+ .qh{padding:14px 16px}.qb{padding:16px}
+ .qtext{font-size:17px}
+ .opt{padding:14px;min-height:54px}
+ .gap .btn{flex:1 1 100%}
+ .nav{padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+ .nav .btn{flex:1 1 140px;padding-inline:12px}
 }
-@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 5em}.row .track{grid-column:1/-1;order:3}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 5em}.row .track{grid-column:1/-1;order:3}.timer .t b{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){.track i{transition:width .3s}}
-</style></head><body>
+</style></head><body class="pre">
 
 <div class="band"><div class="wrap">
 <header>
-<div><h1>Quiz Programmieren I</h1>
-<p>Übe die Inhalte der Vorlesung von den Grundlagen bis zu Klassen. Insgesamt 100 Punkte: leichte Fragen 2, mittlere 3, schwere 4 Punkte. Bestanden ab 50 Punkten. Du hast 45 Minuten Zeit.</p></div>
+<div><h1>Quiz Programmieren I</h1></div>
 <div class="scorebox"><div class="big" id="score">0</div><div id="pos"></div></div>
 </header>
+<section class="q" id="intro"><div class="qb">
+<h2>Bereit für das Quiz?</h2>
+<p>Übe die Inhalte der Vorlesung von den Grundlagen bis zu Klassen. Insgesamt 100 Punkte: leichte Fragen 2, mittlere 3, schwere 4 Punkte. Bestanden ab 50 Punkten.</p>
+<ul>
+<li>36 Fragen in zufälliger Reihenfolge (Multiple Choice, Lückentext, Ausgabe bestimmen)</li>
+<li>Du hast 45 Minuten Zeit. Der Countdown startet, sobald du auf „Quiz starten“ klickst.</li>
+<li>Eine Antwort zählt erst, wenn du auf „Antwort speichern“ bzw. „Antwort prüfen“ klickst. Danach kannst du sie nicht mehr ändern.</li>
+</ul>
+<button class="btn" id="start">Quiz starten</button>
+</div></section>
 <div class="timer" id="timer" role="timer"></div>
 <div class="layout">
 <div id="sidewrap"></div>
@@ -165,14 +187,18 @@ const PTS=[0,2,3,4];
 Q.forEach((q,i)=>{q.l=L[i]||1;q.p=PTS[q.l];q.n=i});
 const LVL=["","Leicht","Mittel","Schwer"];
 const K=[...new Set(Q.map(x=>x.k))];
-const KEY="progI-quiz-v2";
+const KEY="progI-quiz-v3";
 const PASS=0.5;
 const MAX=Q.reduce((s,q)=>s+q.p,0);
 const LIMIT=45*60*1000; // Zeitlimit: 45 Minuten
-const fresh=()=>({ans:{},i:0,end:false,closed:false,why:"",t0:Date.now()});
+// Zufällige Reihenfolge (Fisher-Yates)
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({ans:{},i:0,end:false,closed:false,why:"",started:false,t0:0,order:shuffle(Q.map(q=>q.n))});
 let st=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.ans)st=s}catch(e){}
-if(!st.t0)st.t0=Date.now();
+if(!Array.isArray(st.order)||st.order.length!==Q.length)st.order=shuffle(Q.map(q=>q.n));
+const sel={}; // gewählte, noch nicht gespeicherte Multiple-Choice-Option je Frage
+const seq=()=>st.order.map(n=>Q[n]);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>s.trim().replace(/\s+/g," ").replace(/^["']|["']$/g,"").toLowerCase();
@@ -183,11 +209,9 @@ const lost=()=>Q.reduce((s,q)=>s+(st.ans[q.n]&&!st.ans[q.n].ok?q.p:0),0);
 const nDone=()=>Q.filter(q=>st.ans[q.n]).length;
 
 function sidebar(){
-  const g=K.map(k=>{const qs=Q.filter(q=>q.k===k);const got=qs.reduce((s,q)=>s+(st.ans[q.n]&&st.ans[q.n].ok?q.p:0),0),mx=qs.reduce((s,q)=>s+q.p,0);
-    return '<div class="grp"><div><span>'+esc(k)+'</span><span>'+got+'/'+mx+' P.</span></div>'+qs.map(q=>{const a=st.ans[q.n];
-      const lbl=q.q.replace(/<pre>[\s\S]*?<\/pre>/g,"").replace(/<[^>]+>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">");
-      return '<button class="it" data-go="'+q.n+'" aria-current="'+(!st.end&&q.n===st.i)+'"><span class="dot'+(a?(a.ok?" ok":" no"):"")+'"></span><span>Frage '+(q.n+1)+' · '+typ[q.t]+'</span><span class="pts">'+q.p+' P.</span></button>'}).join("")+'</div>'}).join("");
-  const side='<nav class="side" aria-label="Fragen"><h3>Fragen</h3><div class="track"><i class="g" style="width:'+(pts()/MAX*100)+'%"></i><i class="r" style="width:'+(lost()/MAX*100)+'%"></i></div>'+g+(nDone()||st.closed?'<button class="btn ghost" id="restart">'+(armed?'Wirklich alles löschen?':'Quiz neu starten')+'</button>':'')+'</nav>';
+  const list=seq().map((q,pos)=>{const a=st.ans[q.n];
+    return '<button class="it" data-go="'+pos+'" aria-current="'+(!st.end&&pos===st.i)+'"><span class="dot'+(a?(a.ok?" ok":" no"):"")+'"></span><span>Frage '+(pos+1)+' · '+typ[q.t]+'</span><span class="pts">'+q.p+' P.</span></button>'}).join("");
+  const side='<nav class="side" aria-label="Fragen"><h3>Fragen</h3><div class="track"><i class="g" style="width:'+(pts()/MAX*100)+'%"></i><i class="r" style="width:'+(lost()/MAX*100)+'%"></i></div>'+list+(nDone()||st.closed?'<button class="btn ghost" id="restart">'+(armed?'Wirklich alles löschen?':'Quiz neu starten')+'</button>':'')+'</nav>';
   const wasOpen=!!document.querySelector("details.mob[open]");
   $("sidewrap").innerHTML='<details class="mob"'+(wasOpen?" open":"")+'><summary><span>Fragenübersicht</span><span class="pts">'+nDone()+'/'+Q.length+' beantwortet</span></summary>'+side+'</details>'+side;
   $("score").innerHTML=pts()+'<small> / '+MAX+' P.</small>';
@@ -201,35 +225,44 @@ function fb(q,a){
 }
 
 function render(){
+  document.body.classList.toggle("pre",!st.started);
+  if(!st.started)return;
   sidebar();
   if(st.end){end();return}
-  const q=Q[st.i],a=st.ans[q.n],lk=!!(a||st.closed);
+  const q=seq()[st.i],a=st.ans[q.n],lk=!!(a||st.closed);
   let body=st.closed?'<div class="closed">Das Quiz ist beendet. Du kannst dir die Fragen nur noch ansehen.</div>':"";
   if(q.code)body+='<pre>'+esc(q.code)+'</pre>';
   if(q.t==="mc"){
-    body+='<div class="opts">'+q.o.map((o,j)=>{let c="opt";if(a){if(j===q.c)c+=" right";else if(j===a.j)c+=" wrong"}
-      return '<button class="'+c+'" data-j="'+j+'"'+(lk?" disabled":"")+'><b>'+"ABCD"[j]+'</b><span>'+o+'</span></button>'}).join("")+'</div>';
+    body+='<div class="opts">'+q.o.map((o,j)=>{let c="opt";if(a){if(j===q.c)c+=" right";else if(j===a.j)c+=" wrong"}else if(sel[q.n]===j)c+=" sel";
+      return '<button class="'+c+'" data-j="'+j+'"'+(lk?" disabled":"")+'><b>'+"ABCD"[j]+'</b><span>'+o+'</span></button>'}).join("")+'</div>'+
+      '<div class="gap" style="margin-top:14px"><button class="btn" id="save"'+((lk||sel[q.n]===undefined)?" disabled":"")+'>Antwort speichern</button></div>';
   }else{
     body+='<form class="gap" id="gf"><input id="gi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(q.t==="out"?"Exakte Ausgabe eingeben":"Fehlendes Wort eingeben")+'" value="'+(a?esc(a.v):"")+'"'+(lk?" disabled":"")+' aria-label="Antwort"><button class="btn" type="submit"'+(lk?" disabled":"")+'>Antwort prüfen</button></form>';
   }
   const last=st.i===Q.length-1;
-  $("main").innerHTML='<section class="q"><div class="qh"><h2>Frage '+(q.n+1)+'<small>'+esc(q.k)+' · '+typ[q.t]+'</small></h2><div class="badges"><span class="badge lvl'+q.l+'">'+LVL[q.l]+'</span><span class="badge">Max. '+q.p+' '+"Punkte"+'</span>'+(a?'<span class="badge done">Beantwortet</span>':'')+'</div></div>'+
+  $("main").innerHTML='<section class="q"><div class="qh"><h2>Frage '+(st.i+1)+'<small>'+esc(q.k)+' · '+typ[q.t]+'</small></h2><div class="badges"><span class="badge lvl'+q.l+'">'+LVL[q.l]+'</span><span class="badge">Max. '+q.p+' '+"Punkte"+'</span>'+(a?'<span class="badge done">Beantwortet</span>':'')+'</div></div>'+
    '<div class="qb"><p class="qtext">'+q.q+'</p>'+body+(a?fb(q,a):"")+'</div>'+
    '<div class="nav"><button class="btn ghost" id="prev"'+(st.i===0?" disabled":"")+'>‹ Vorherige Frage</button><button class="btn'+(a?"":" ghost")+'" id="next">'+(last?(st.closed?"Zur Auswertung":"Quiz abgeben"):"Nächste Frage ›")+'</button></div></section>';
 }
 
 function answer(q,v,j){
-  if(st.closed)return;
+  if(st.closed||st.ans[q.n])return;
   const ok=q.t==="mc"?j===q.c:q.a.some(x=>norm(x)===norm(v));
   st.ans[q.n]={ok,v:q.t==="mc"?q.o[j].replace(/<[^>]+>/g,""):v.trim(),j};
   save();render();
+}
+function pick(q,j){
+  if(st.ans[q.n]||st.closed)return;
+  sel[q.n]=j;
+  document.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel",+b.dataset.j===j));
+  const s=$("save");if(s)s.disabled=false;
 }
 
 let shown="",armed=false,armedF=false;
 const close=why=>{st.closed=true;st.why=why;st.end=true;armedF=false;save();render();tick();top()};
 const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
 function tick(){
-  const el=$("timer");if(!el)return;
+  const el=$("timer");if(!el||!st.started)return;
   if(st.closed){el.className="timer off";el.innerHTML='<span class="t">'+(st.why==="time"?"Die Zeit ist abgelaufen.":"Quiz beendet.")+' Ergebnis: '+pts()+' von '+MAX+' Punkten</span>';return}
   const left=st.t0+LIMIT-Date.now();
   if(left<=0){close("time");return}
@@ -260,19 +293,21 @@ function confetti(n){
 const top=()=>{const m=$("main");if(m.getBoundingClientRect().top<0)m.scrollIntoView({block:"start"})};
 document.addEventListener("click",ev=>{
   const t=ev.target.closest("button");if(!t)return;
+  if(t.id==="start"){st.started=true;st.t0=Date.now();save();render();tick();window.scrollTo(0,0);return}
   if(t.dataset.go!==undefined){st.i=+t.dataset.go;st.end=false;const d=document.querySelector("details.mob");if(d)d.open=false;save();render();top();return}
-  if(t.dataset.j!==undefined){answer(Q[st.i],"",+t.dataset.j);return}
+  if(t.dataset.j!==undefined){pick(seq()[st.i],+t.dataset.j);return}
+  if(t.id==="save"){const q=seq()[st.i];if(sel[q.n]!==undefined)answer(q,"",sel[q.n]);return}
   if(t.id!=="finish"&&armedF){armedF=false;tick()}
   if(t.id==="next"){if(st.i===Q.length-1){if(st.closed){st.end=true;save();render();top()}else close("done")}else{st.i++;save();render();top()}}
   if(t.id==="prev"){st.i=Math.max(0,st.i-1);save();render()}
   if(t.id==="finish"){if(!armedF){armedF=true;tick();return}close("stop")}
   if(t.id!=="restart"&&armed){armed=false;sidebar()}
   if(t.id==="restart"){if(!armed){armed=true;sidebar();return}armed=false;t.id="reset"}
-  if(t.id==="reset"){st=fresh();shown="";save();render();tick();top()}
-  if(t.id==="wrong"){Q.forEach(q=>{if(st.ans[q.n]&&!st.ans[q.n].ok)delete st.ans[q.n]});const f=Q.findIndex(q=>!st.ans[q.n]);st.i=f<0?0:f;st.end=false;st.closed=false;st.why="";st.t0=Date.now();save();render();tick();top()}
+  if(t.id==="reset"){st=fresh();shown="";for(const k in sel)delete sel[k];save();render();tick();window.scrollTo(0,0)}
+  if(t.id==="wrong"){Q.forEach(q=>{if(st.ans[q.n]&&!st.ans[q.n].ok){delete st.ans[q.n];delete sel[q.n]}});const f=seq().findIndex(q=>!st.ans[q.n]);st.i=f<0?0:f;st.end=false;st.closed=false;st.why="";st.t0=Date.now();save();render();tick();top()}
 });
-document.addEventListener("submit",ev=>{ev.preventDefault();const v=$("gi").value;if(!v.trim())return;answer(Q[st.i],v)});
-document.addEventListener("keydown",ev=>{if(ev.target.tagName==="INPUT"||st.end||st.closed)return;const q=Q[st.i];if(q.t==="mc"&&!st.ans[q.n]&&/^[a-dA-D1-4]$/.test(ev.key)){const j=isNaN(ev.key)?"abcd".indexOf(ev.key.toLowerCase()):+ev.key-1;answer(q,"",j)}});
+document.addEventListener("submit",ev=>{ev.preventDefault();const v=$("gi").value;if(!v.trim())return;answer(seq()[st.i],v)});
+document.addEventListener("keydown",ev=>{if(!st.started||ev.target.tagName==="INPUT"||st.end||st.closed)return;const q=seq()[st.i];if(q.t==="mc"&&!st.ans[q.n]&&/^[a-dA-D1-4]$/.test(ev.key)){const j=isNaN(ev.key)?"abcd".indexOf(ev.key.toLowerCase()):+ev.key-1;pick(q,j)}});
 render();tick();setInterval(tick,1000);
 }
 </script>
