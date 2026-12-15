@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Quiz Programmieren I</title>
+<meta name="claude:search" content="Interaktives Übungsquiz zu Programmieren I (Java) mit 30 Fragen: Multiple Choice, Lückentext und Ausgabe-Fragen. Nach jeder Antwort erscheint Richtig oder Falsch mit einer Erklärung. Fragen lassen sich nach Kapitel filtern, am Ende gibt es eine Auswertung. Ähnlich wie ein Lernkarten- oder Selbsttest-Quiz.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1e2023);--ink:light-dark(#111,#eceef0);--mute:light-dark(#5b5f66,#9aa0a8);--line:light-dark(#d3d5d9,#33363b);--acc:#ff4f00;--ok:light-dark(#0b7a3b,#4ade80);--okbg:light-dark(#e6f5ec,#14281c);--bad:light-dark(#c0261b,#ff7a6e);--badbg:light-dark(#fdecea,#2e1715);--code:light-dark(#f3f4f6,#15171a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:820px;margin:0 auto}
+header h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}
+header p{margin:0;color:var(--mute);max-width:60ch}
+.scale{margin:24px 0 8px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big{font:600 clamp(40px,8vw,64px)/1 'Geist Mono',monospace}
+.big small{font-size:.4em;color:var(--mute)}
+.track{height:10px;background:var(--line);border-radius:5px;overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.track .g{background:var(--ok)}.track .r{background:var(--bad)}
+.legend{display:flex;gap:16px;font-size:14px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;margin-top:20px}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font:500 14px Geist,sans-serif;cursor:pointer;min-height:44px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin-top:12px}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.tag{color:var(--acc);font-weight:600}
+.q h2{font-size:20px;line-height:1.35;margin:10px 0 14px;font-weight:600}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:14px/1.5 'Geist Mono',monospace;margin:0 0 14px}
+code{font-family:'Geist Mono',monospace;font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:12px 14px;font:16px/1.45 Geist,sans-serif;cursor:pointer;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt b{font:600 14px 'Geist Mono',monospace;color:var(--mute);flex:none;padding-top:2px}
+.opt.sel{border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.gap{display:flex;gap:8px;flex-wrap:wrap}
+.gap input{flex:1 1 200px;font:16px 'Geist Mono',monospace;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+.gap input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.btn{border:0;background:var(--acc);color:#fff;font:600 16px Geist,sans-serif;border-radius:10px;padding:12px 20px;min-height:48px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fb{margin-top:16px;border-radius:10px;padding:14px 16px;border-left:4px solid}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}
+.fb.no{background:var(--badbg);border-color:var(--bad)}
+.fb strong{display:block;font-size:17px;margin-bottom:4px}
+.fb.ok strong{color:var(--ok)}.fb.no strong{color:var(--bad)}
+.fb p{margin:6px 0 0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.end h2{font-size:28px;margin:0 0 6px}
+.rows{display:grid;gap:10px;margin:18px 0}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;font-size:15px}
+.row .track{height:8px}
+.row span:last-child{text-align:right;font-family:'Geist Mono',monospace}
+footer{color:var(--mute);font-size:13px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 3.5em}.row .track{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .3s}}
+</style></head><body>
+
+<div class="band"><div class="wrap">
+<header>
+<h1>Quiz Programmieren I</h1>
+<p>Übe die Inhalte der Vorlesung von den Grundlagen bis zu Klassen. Nach jeder Antwort siehst du, ob sie richtig ist und warum.</p>
+</header>
+<div class="scale"><span class="big" id="score">0<small> / 0</small></span><span id="pos" style="color:var(--mute)"></span></div>
+<div class="track" id="bar"></div>
+<div class="legend"><span><span style="color:var(--ok)">●</span> richtig</span><span><span style="color:var(--bad)">●</span> falsch</span><span><span style="color:var(--line)">●</span> offen</span></div>
+<div class="chips" id="chips" role="toolbar" aria-label="Kapitel wählen"></div>
+<main id="main"></main>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap"><footer>Quiz zur Vorlesung Programmieren I (Java), Hochschule Mainz. Dein Fortschritt wird nur in diesem Browser gespeichert.</footer></div></div>
+
+<script>
+{
+const Q=[
+// Grundlagen
+{k:"Grundlagen",t:"gap",q:"Welcher primitive Datentyp speichert Ganzzahlen in 8 Byte (64 Bit)?",a:["long"],e:"<code>long</code> hat 8 Byte. Zum Vergleich: <code>byte</code> 1, <code>short</code> 2, <code>int</code> 4 Byte. Literale vom Typ long enden mit <code>L</code>, z. B. <code>8123372124672790361L</code>."},
+{k:"Grundlagen",t:"mc",q:"Welchen Wert hat <code>7 / 2</code> in Java?",o:["3.5","3","4","3.0"],c:1,e:"Sind beide Operanden <code>int</code>, rechnet Java eine Ganzzahldivision: Die Nachkommastellen werden abgeschnitten (nicht gerundet). Für 3.5 muss ein Operand eine Kommazahl sein: <code>7.0 / 2</code>."},
+{k:"Grundlagen",t:"out",q:"Was wird ausgegeben?",code:"int x = 5;\nint y = ++x * 2;\nSystem.out.println(x + \" \" + y);",a:["6 12"],e:"Präfix <code>++x</code> erhöht x <em>zuerst</em> auf 6 und liefert dann 6. Also y = 6 * 2 = 12. Mit Postfix <code>x++</code> wäre y = 10, x danach trotzdem 6."},
+{k:"Grundlagen",t:"gap",q:"Welcher Operator liefert den Rest einer Ganzzahldivision, z. B. 17 ___ 5 = 2?",a:["%","modulo"],e:"Der Modulo-Operator <code>%</code> liefert den Rest: 17 = 3 · 5 + 2. Typischer Einsatz: <code>n % 2 == 0</code> prüft, ob n gerade ist."},
+{k:"Grundlagen",t:"mc",q:"Welchen Wert hat <code>(int) 9.99</code>?",o:["10","9","9.0","Compilerfehler"],c:1,e:"Ein Cast von double nach int schneidet die Nachkommastellen ab. Es wird nicht gerundet, deshalb ergibt sich 9."},
+// Bedingungen
+{k:"Bedingungen",t:"mc",q:"Bei verschachtelten <code>if</code>-Anweisungen ohne geschweifte Klammern gehört ein <code>else</code> immer zu …",o:["dem ersten, äußersten if","dem letzten, innersten if, das noch kein else hat","dem if, an dem es eingerückt ist","keinem if, es entsteht ein Compilerfehler"],c:1,e:"Das <code>else</code> bezieht sich immer auf das letzte, innerste offene <code>if</code>. Die Einrückung ist für den Compiler egal. Die gewünschte Logik legst du mit geschweiften Klammern fest."},
+{k:"Bedingungen",t:"gap",q:"Bei <code>a && b</code> wird <code>b</code> gar nicht ausgewertet, wenn <code>a</code> den Wert ___ hat.",a:["false"],e:"<code>&&</code> wertet verkürzt aus (Short-Circuit): Ist der linke Teil <code>false</code>, ist das Ergebnis schon <code>false</code>. <code>&</code> wertet dagegen immer beide Seiten aus."},
+{k:"Bedingungen",t:"out",q:"Was wird ausgegeben?",code:"int n = 1;\nswitch (n) {\n    case 1: System.out.print(\"A\");\n    case 2: System.out.print(\"B\");\n            break;\n    case 3: System.out.print(\"C\");\n}",a:["AB"],e:"Bei <code>case 1</code> fehlt das <code>break</code>. Deshalb läuft das Programm in <code>case 2</code> weiter (Fall-through) und stoppt erst beim <code>break</code>. Ausgabe: AB."},
+{k:"Bedingungen",t:"mc",q:"Was ist der Wert von <code>true ^ true</code>?",o:["true","false","1","Compilerfehler"],c:1,e:"<code>^</code> ist das exklusive ODER (XOR): Es ist nur <code>true</code>, wenn genau einer der beiden Werte <code>true</code> ist. Bei zweimal true ergibt sich false."},
+// Math, char, String
+{k:"Math & String",t:"mc",q:"Was liefert <code>Math.pow(2, 3)</code>?",o:["8","8.0","6.0","9.0"],c:1,e:"<code>Math.pow</code> nimmt zwei double-Werte und gibt immer einen <code>double</code> zurück: 2³ = 8.0."},
+{k:"Math & String",t:"mc",q:"Was liefert <code>Math.round(5.5)</code>?",o:["5","6","5.0","6.0"],c:1,e:"<code>Math.round</code> rundet kaufmännisch und gibt bei double ein <code>long</code> zurück, also 6. Achtung: <code>Math.rint(5.5)</code> liefert 6.0 und <code>Math.rint(2.5)</code> liefert 2.0, weil rint bei .5 zur geraden Zahl rundet."},
+{k:"Math & String",t:"gap",q:"Ergänze, damit eine Zufallszahl von 0 bis 9 (inklusive) entsteht: <code>int z = (int) (Math.random() * ___);</code>",a:["10"],e:"<code>Math.random()</code> liefert Werte in [0.0, 1.0). Mal 10 ergibt [0.0, 10.0), der Cast schneidet ab, also 0 bis 9. Wichtig sind die Klammern: <code>(int) Math.random() * 10</code> ergibt immer 0, weil zuerst gecastet wird."},
+{k:"Math & String",t:"out",q:"Was wird ausgegeben?",code:"String s = \"Hallo\";\nSystem.out.println(s.length() + \" \" + s.charAt(1));",a:["5 a"],e:"<code>length()</code> zählt alle Zeichen: 5. Die Indizes beginnen bei 0: H = 0, a = 1. Also <code>charAt(1)</code> = 'a'."},
+{k:"Math & String",t:"out",q:"Was wird ausgegeben?",code:"char c = 'A';\nSystem.out.println((char) (c + 2));",a:["C"],e:"Zeichen sind intern Zahlen (Unicode). 'A' + 2 ergibt die Zahl 67, der Cast nach <code>char</code> macht daraus wieder ein Zeichen: 'C'. Ohne Cast würde 67 ausgegeben."},
+{k:"Math & String",t:"mc",q:"Wie prüfst du, ob zwei Strings <code>s1</code> und <code>s2</code> den gleichen Inhalt haben?",o:["s1 == s2","s1.equals(s2)","s1 = s2","s1.compare(s2)"],c:1,e:"<code>equals</code> vergleicht den Inhalt. <code>==</code> vergleicht nur, ob beide Variablen auf dasselbe Objekt verweisen, und kann bei gleichem Text trotzdem false liefern."},
+// Schleifen
+{k:"Schleifen",t:"mc",q:"Welche Aussage über die <code>do-while</code>-Schleife ist richtig?",o:["Sie ist kopfgesteuert","Ihr Schleifenkörper wird mindestens einmal ausgeführt","Sie braucht immer eine Zählvariable","Sie kann nicht mit break verlassen werden"],c:1,e:"Die do-while-Schleife ist fußgesteuert: Sie führt den Block zuerst aus und prüft danach die Bedingung. Darum läuft sie mindestens einmal. <code>while</code> und <code>for</code> sind kopfgesteuert."},
+{k:"Schleifen",t:"out",q:"Was wird ausgegeben?",code:"for (int i = 0; i < 7; i += 2) {\n    System.out.print(i + \" \");\n}",a:["0 2 4 6"],e:"i nimmt die Werte 0, 2, 4, 6 an. Bei i = 8 ist <code>i < 7</code> falsch und die Schleife endet."},
+{k:"Schleifen",t:"gap",q:"Welches Schlüsselwort überspringt den Rest des Schleifenkörpers und startet sofort die nächste Iteration?",a:["continue"],e:"<code>continue</code> springt zur nächsten Iteration. <code>break</code> dagegen verlässt die Schleife komplett."},
+{k:"Schleifen",t:"out",q:"Was wird ausgegeben?",code:"int i = 10;\nwhile (i > 0) {\n    i -= 3;\n}\nSystem.out.println(i);",a:["-2"],e:"i durchläuft 10, 7, 4, 1, -2. Erst bei -2 ist <code>i > 0</code> falsch. Die Bedingung wird nur am Schleifenanfang geprüft, deshalb kann i unter 0 fallen."},
+// Methoden
+{k:"Methoden",t:"gap",q:"Eine Methode, die keinen Wert zurückgibt, hat den Rückgabetyp ___.",a:["void"],e:"<code>void</code> bedeutet: kein Rückgabewert. Hat eine Methode einen anderen Rückgabetyp, muss jeder Weg durch die Methode mit <code>return</code> einen Wert liefern."},
+{k:"Methoden",t:"mc",q:"Woraus besteht die Signatur einer Methode?",o:["Modifier und Rückgabetyp","Methodenname und Parameterliste","Rückgabetyp und Methodenname","Methodenkörper und return-Wert"],c:1,e:"Die method signature ist der Name plus die Parameterliste. Der Rückgabetyp gehört nicht dazu. Deshalb kann man Methoden nicht nur über einen anderen Rückgabetyp überladen."},
+{k:"Methoden",t:"out",q:"Was wird ausgegeben?",code:"public static void erhoehe(int x) {\n    x++;\n}\n\n// in main:\nint a = 5;\nerhoehe(a);\nSystem.out.println(a);",a:["5"],e:"Java übergibt primitive Werte per pass-by-value: Die Methode bekommt eine Kopie. <code>x++</code> ändert nur die Kopie, a bleibt 5."},
+{k:"Methoden",t:"mc",q:"Warum meldet der Compiler hier „missing return statement“?<pre>static int vz(int n) {\n  if (n > 0) return 1;\n  else if (n == 0) return 0;\n  else if (n < 0) return -1;\n}</pre>",o:["Weil n negativ sein kann","Weil der Compiler nicht erkennt, dass eine der Bedingungen sicher zutrifft","Weil int-Methoden kein return haben dürfen","Weil else if nicht erlaubt ist"],c:1,e:"Der Compiler prüft die Logik der Bedingungen nicht. Er sieht nur: Sind alle drei Bedingungen false, fehlt ein return. Lösung: Das letzte <code>else if (n < 0)</code> durch <code>else</code> ersetzen."},
+{k:"Methoden",t:"mc",q:"Was bedeutet „Methoden überladen“?",o:["Eine Methode ruft sich selbst auf","Mehrere Methoden haben denselben Namen, aber unterschiedliche Parameterlisten","Eine Methode hat zu viele Parameter","Zwei Methoden haben dieselbe Signatur"],c:1,e:"Beim Überladen haben Methoden denselben Namen, aber unterschiedliche Parameter (Anzahl, Typ oder Reihenfolge), z. B. <code>max(int, int)</code> und <code>max(double, double)</code>. Java wählt beim Aufruf passend zu den Argumenten."},
+// Arrays
+{k:"Arrays",t:"gap",q:"Nach <code>int[] a = new int[10];</code> ist das letzte Element <code>a[___]</code>.",a:["9"],e:"Indizes laufen von 0 bis <code>length - 1</code>, hier also 0 bis 9. <code>a[10]</code> löst eine ArrayIndexOutOfBoundsException aus."},
+{k:"Arrays",t:"mc",q:"Welche Werte stehen direkt nach <code>String[] s = new String[3];</code> im Array?",o:["\"\", \"\", \"\"","null, null, null","0, 0, 0","Die Werte sind undefiniert"],c:1,e:"Arrays bekommen Defaultwerte: 0 für Ganzzahlen, 0.0 für Kommazahlen, false für boolean, \\u0000 für char und <code>null</code> für Objekte, also auch für String."},
+{k:"Arrays",t:"out",q:"Was wird ausgegeben?",code:"int[] a = {3, 1, 4};\nint[] b = a;\nb[0] = 9;\nSystem.out.println(a[0]);",a:["9"],e:"<code>b = a</code> kopiert nur die Referenz: a und b zeigen auf dasselbe Array. Eine Änderung über b ist auch über a sichtbar. Eine echte Kopie bekommst du mit einer Schleife oder <code>System.arraycopy</code>."},
+{k:"Arrays",t:"mc",q:"Was passiert bei <code>arr[arr.length]</code>?",o:["Es liefert das letzte Element","Es liefert 0","Es kommt zur Laufzeit zu einer ArrayIndexOutOfBoundsException","Es gibt einen Compilerfehler"],c:2,e:"Der höchste gültige Index ist <code>arr.length - 1</code>. Der Compiler bemerkt den Fehler nicht, erst zur Laufzeit wird die Exception geworfen. Typischer Auslöser: <code>i <= arr.length</code> in einer for-Schleife."},
+// Mehrdimensionale Arrays
+{k:"2D-Arrays",t:"gap",q:"Nach <code>int[][] m = new int[3][5];</code> ist <code>m.length</code> = ___.",a:["3"],e:"<code>m.length</code> ist die Anzahl der Zeilen (3). Die Anzahl der Spalten einer Zeile ist <code>m[0].length</code> (5)."},
+{k:"2D-Arrays",t:"out",q:"Was wird ausgegeben?",code:"int[][] m = {{1, 2}, {3, 4, 5}};\nSystem.out.println(m[1].length + m[0][1]);",a:["5"],e:"Das ist ein Ragged Array: Zeile 1 hat 3 Elemente, also <code>m[1].length</code> = 3. <code>m[0][1]</code> ist Zeile 0, Spalte 1 = 2. Da beides int ist, wird gerechnet: 3 + 2 = 5."},
+{k:"2D-Arrays",t:"mc",q:"Welche innere Schleifenbedingung funktioniert auch bei Ragged Arrays?",o:["col < m.length","col < m[0].length","col < m[row].length","col <= m[row].length"],c:2,e:"Bei Ragged Arrays sind die Zeilen unterschiedlich lang. Deshalb muss jede Zeile ihre eigene Länge benutzen: <code>m[row].length</code>. Mit <code>&lt;=</code> gäbe es eine ArrayIndexOutOfBoundsException."},
+// Klassen
+{k:"Klassen",t:"mc",q:"Welche Aussage über Konstruktoren ist richtig?",o:["Ein Konstruktor hat den Rückgabetyp void","Ein Konstruktor kann einen beliebigen Namen haben","Er heißt exakt wie die Klasse und hat keinen Rückgabetyp","Er wird ohne new aufgerufen"],c:2,e:"Ein Konstruktor heißt genau wie die Klasse und hat keinen Rückgabetyp, auch nicht void. Er wird mit <code>new</code> aufgerufen und initialisiert das neue Objekt."},
+{k:"Klassen",t:"gap",q:"Objekte werden mit dem Operator ___ erzeugt, z. B. <code>Circle c = ___ Circle(5);</code>",a:["new"],e:"<code>new</code> reserviert Speicher für das Objekt und ruft den passenden Konstruktor auf. Die Variable c speichert danach eine Referenz auf das Objekt."},
+{k:"Klassen",t:"gap",q:"Mit welchem Sichtbarkeitsmodifizierer werden Datenfelder vor direktem Zugriff von außen geschützt (Datenkapselung)?",a:["private"],e:"<code>private</code>-Datenfelder sind nur innerhalb der eigenen Klasse sichtbar. Zugriff von außen geht nur über Methoden (Getter/Setter), die zum Beispiel ungültige Werte abfangen können."},
+{k:"Klassen",t:"mc",q:"Was gilt für eine <code>static</code>-Variable einer Klasse?",o:["Jedes Objekt hat seine eigene Kopie","Alle Objekte der Klasse teilen sich denselben Wert","Ihr Wert kann nie geändert werden","Sie ist nur im Konstruktor sichtbar"],c:1,e:"Eine static-Variable gehört zur Klasse, nicht zum einzelnen Objekt. Ändert ein Objekt den Wert, sehen alle anderen Objekte den neuen Wert. Typisches Beispiel: ein Zähler für erzeugte Objekte."},
+{k:"Klassen",t:"mc",q:"Wofür steht <code>this</code> in <code>this.radius = radius;</code>?",o:["Für die Klasse selbst","Für das aktuelle Objekt, um das Datenfeld vom gleichnamigen Parameter zu unterscheiden","Für den Konstruktor","Für eine static-Variable"],c:1,e:"Heißen Parameter und Datenfeld gleich, verdeckt der Parameter das Datenfeld. <code>this.radius</code> meint das Datenfeld des aktuellen Objekts, <code>radius</code> allein meint den Parameter."}
+];
+const K=["Alle",...new Set(Q.map(x=>x.k))];
+const KEY="progI-quiz-v1";
+let st={ans:{},i:0,k:"Alle"};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.ans)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.trim().replace(/\s+/g," ").replace(/^["']|["']$/g,"").toLowerCase();
+const list=()=>Q.map((q,n)=>({...q,n})).filter(q=>st.k==="Alle"||q.k===st.k);
+const typ={mc:"Multiple Choice",gap:"Lückentext",out:"Ausgabe bestimmen"};
+const $=id=>document.getElementById(id);
+
+function head(){
+  const L=list(),done=L.filter(q=>st.ans[q.n]),ok=done.filter(q=>st.ans[q.n].ok).length,bad=done.length-ok;
+  $("score").innerHTML=ok+"<small> / "+L.length+"</small>";
+  $("pos").textContent=done.length+" von "+L.length+" beantwortet";
+  $("bar").innerHTML='<i class="g" style="width:'+(ok/L.length*100)+'%"></i><i class="r" style="width:'+(bad/L.length*100)+'%"></i>';
+  $("chips").innerHTML=K.map(k=>'<button aria-pressed="'+(k===st.k)+'" data-k="'+esc(k)+'">'+esc(k)+'</button>').join("");
+}
+
+function fb(q,a){
+  const right=q.t==="mc"?q.o[q.c]:q.a[0];
+  return '<div class="fb '+(a.ok?"ok":"no")+'" role="status"><strong>'+(a.ok?"Richtig!":"Falsch")+'</strong>'+
+    (a.ok?"":'<p>Deine Antwort: <code>'+esc(a.v||"(leer)")+'</code><br>Richtige Antwort: <code>'+(q.t==="mc"?right:esc(right))+'</code></p>')+
+    '<p>'+q.e+'</p></div>';
+}
+
+function render(){
+  head();
+  const L=list();
+  if(st.i>=L.length){end(L);return}
+  const q=L[st.i],a=st.ans[q.n];
+  let body="";
+  if(q.code)body+='<pre>'+esc(q.code)+'</pre>';
+  if(q.t==="mc"){
+    body+='<div class="opts">'+q.o.map((o,j)=>{
+      let c="opt";if(a){if(j===q.c)c+=" right";else if(j===a.j)c+=" wrong"}
+      return '<button class="'+c+'" data-j="'+j+'"'+(a?" disabled":"")+'><b>'+"ABCD"[j]+'</b><span>'+o+'</span></button>'}).join("")+'</div>';
+  }else{
+    body+='<form class="gap" id="gf"><input id="gi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(q.t==="out"?"Exakte Ausgabe eingeben":"Fehlendes Wort eingeben")+'" value="'+(a?esc(a.v):"")+'"'+(a?" disabled":"")+' aria-label="Antwort"><button class="btn" type="submit"'+(a?" disabled":"")+'>Prüfen</button></form>';
+  }
+  $("main").innerHTML='<section class="q"><div class="meta"><span><span class="tag">'+esc(q.k)+'</span> · '+typ[q.t]+'</span><span>Frage '+(st.i+1)+' von '+L.length+'</span></div><h2>'+q.q+'</h2>'+body+(a?fb(q,a):"")+
+   '<div class="nav"><button class="btn ghost" id="prev"'+(st.i===0?" disabled":"")+'>Zurück</button><button class="btn" id="next">'+(st.i===L.length-1?"Auswertung":(a?"Weiter":"Überspringen"))+'</button></div></section>';
+  const gi=$("gi");if(gi&&!a)gi.focus({preventScroll:true});
+}
+
+function answer(q,v,j){
+  const ok=q.t==="mc"?j===q.c:q.a.some(x=>norm(x)===norm(v));
+  st.ans[q.n]={ok,v:q.t==="mc"?q.o[j].replace(/<[^>]+>/g,""):v.trim(),j};
+  save();render();
+}
+
+function end(L){
+  const done=L.filter(q=>st.ans[q.n]),ok=done.filter(q=>st.ans[q.n].ok).length,p=Math.round(ok/L.length*100);
+  const ks=[...new Set(L.map(q=>q.k))];
+  const rows=ks.map(k=>{const qs=L.filter(q=>q.k===k),r=qs.filter(q=>st.ans[q.n]&&st.ans[q.n].ok).length;
+    return '<div class="row"><span>'+esc(k)+'</span><div class="track"><i class="g" style="width:'+(r/qs.length*100)+'%"></i></div><span>'+r+'/'+qs.length+'</span></div>'}).join("");
+  const msg=p>=80?"Sehr gut, du bist fast klausurbereit.":p>=50?"Solide Basis. Wiederhole die Kapitel mit kurzen Balken.":"Noch nicht sicher. Geh die Kapitel mit kurzen Balken in den Folien nochmal durch.";
+  $("main").innerHTML='<section class="q end"><h2>'+ok+' von '+L.length+' richtig ('+p+' %)</h2><p>'+msg+(done.length<L.length?' Du hast '+(L.length-done.length)+' Fragen übersprungen.':'')+'</p><div class="rows">'+rows+'</div><div class="nav"><button class="btn ghost" id="wrong">Falsche wiederholen</button><button class="btn" id="reset">Neu starten</button></div></section>';
+}
+
+document.addEventListener("click",ev=>{
+  const t=ev.target.closest("button");if(!t)return;
+  const L=list();
+  if(t.dataset.k!==undefined){st.k=t.dataset.k;st.i=0;save();render();return}
+  if(t.dataset.j!==undefined){answer(L[st.i],"",+t.dataset.j);return}
+  if(t.id==="next"){st.i++;save();render();window.scrollTo({top:$("chips").offsetTop-10})}
+  if(t.id==="prev"){st.i=Math.max(0,st.i-1);save();render()}
+  if(t.id==="reset"){L.forEach(q=>delete st.ans[q.n]);st.i=0;save();render()}
+  if(t.id==="wrong"){L.forEach(q=>{if(st.ans[q.n]&&!st.ans[q.n].ok)delete st.ans[q.n]});const f=L.findIndex(q=>!st.ans[q.n]);st.i=f<0?0:f;save();render()}
+});
+document.addEventListener("submit",ev=>{ev.preventDefault();const v=$("gi").value;if(!v.trim())return;answer(list()[st.i],v)});
+document.addEventListener("keydown",ev=>{if(ev.target.tagName==="INPUT")return;const L=list(),q=L[st.i];if(q&&q.t==="mc"&&!st.ans[q.n]&&/^[a-dA-D1-4]$/.test(ev.key)){const j=isNaN(ev.key)?"abcd".indexOf(ev.key.toLowerCase()):+ev.key-1;answer(q,"",j)}});
+render();
+}
+</script>
+</body></html>
