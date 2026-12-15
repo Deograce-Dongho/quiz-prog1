@@ -1,42 +1,56 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><title>Quiz Programmieren I</title>
-<meta name="claude:search" content="Interaktives Übungsquiz zu Programmieren I (Java) mit 30 Fragen: Multiple Choice, Lückentext und Ausgabe-Fragen. Nach jeder Antwort erscheint Richtig oder Falsch mit einer Erklärung. Fragen lassen sich nach Kapitel filtern, am Ende gibt es eine Auswertung. Ähnlich wie ein Lernkarten- oder Selbsttest-Quiz.">
+<meta name="claude:search" content="Interaktives Übungsquiz zu Programmieren I (Java) mit 36 Fragen: Multiple Choice, Lückentext und Ausgabe-Fragen mit Punkten nach Schwierigkeit. Links eine Fragenliste nach Kapiteln mit Status und Punkten, rechts die aktuelle Frage. Nach jeder Antwort Richtig oder Falsch mit Erklärung, Zeitlimit von 45 Minuten mit Countdown, Quiz lässt sich selbst beenden und neu starten. Am Ende Bestanden ab 50 Punkten mit Konfetti. Ähnlich wie ein Moodle- oder Lernplattform-Quiz.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1e2023);--ink:light-dark(#111,#eceef0);--mute:light-dark(#5b5f66,#9aa0a8);--line:light-dark(#d3d5d9,#33363b);--acc:#ff4f00;--ok:light-dark(#0b7a3b,#4ade80);--okbg:light-dark(#e6f5ec,#14281c);--bad:light-dark(#c0261b,#ff7a6e);--badbg:light-dark(#fdecea,#2e1715);--code:light-dark(#f3f4f6,#15171a)}
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1e2023);--ink:light-dark(#111,#eceef0);--mute:light-dark(#5b5f66,#9aa0a8);--line:light-dark(#d3d5d9,#33363b);--acc:#ff4f00;--ok:light-dark(#0b7a3b,#4ade80);--okbg:light-dark(#e6f5ec,#14281c);--bad:light-dark(#c0261b,#ff7a6e);--badbg:light-dark(#fdecea,#2e1715);--code:light-dark(#f3f4f6,#15171a);--cur:light-dark(#fff1ea,#2a1c14)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:820px;margin:0 auto}
-header h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}
-header p{margin:0;color:var(--mute);max-width:60ch}
-.scale{margin:24px 0 8px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.big{font:600 clamp(40px,8vw,64px)/1 'Geist Mono',monospace}
-.big small{font-size:.4em;color:var(--mute)}
-.track{height:10px;background:var(--line);border-radius:5px;overflow:hidden;display:flex}
-.track i{display:block;height:100%}
-.track .g{background:var(--ok)}.track .r{background:var(--bad)}
-.legend{display:flex;gap:16px;font-size:14px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;margin-top:20px}
-.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font:500 14px Geist,sans-serif;cursor:pointer;min-height:44px}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin-top:12px}
-.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);flex-wrap:wrap}
-.tag{color:var(--acc);font-weight:600}
-.q h2{font-size:20px;line-height:1.35;margin:10px 0 14px;font-weight:600}
-pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:14px/1.5 'Geist Mono',monospace;margin:0 0 14px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-bottom:20px}
+header h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.02em}
+header p{margin:0;color:var(--mute);max-width:56ch}
+.scorebox{text-align:right}
+.big{font:600 clamp(34px,6vw,52px)/1 'Geist Mono',monospace}
+.big small{font-size:.42em;color:var(--mute)}
+.scorebox div:last-child{color:var(--mute);font-size:14px;margin-top:4px}
+.layout{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:20px;align-items:start}
+.side,.q{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.side{padding:16px 10px 12px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+.side h3{margin:0 8px 10px;font-size:20px;font-weight:600}
+.track{height:8px;background:var(--line);border-radius:4px;overflow:hidden;display:flex;margin:0 8px 14px}
+.track i{display:block;height:100%}.track .g{background:var(--ok)}.track .r{background:var(--bad)}
+.grp{margin-bottom:8px}
+.grp>div{font-size:12px;font-weight:600;color:var(--mute);margin:10px 8px 4px;display:flex;justify-content:space-between}
+.it{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:transparent;color:var(--ink);text-align:left;padding:7px 8px;border-radius:8px;font:15px/1.3 Geist,sans-serif;cursor:pointer;min-height:40px}
+.it:hover{background:var(--code)}
+.it[aria-current=true]{background:var(--cur);font-weight:600}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
+.dot.ok{background:var(--ok);border-color:var(--ok)}.dot.no{background:var(--bad);border-color:var(--bad)}
+.pts{font:13px 'Geist Mono',monospace;color:var(--mute)}
+.side .btn{width:calc(100% - 16px);margin:12px 8px 0}
+.q{padding:0;overflow:hidden}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px clamp(18px,3vw,28px);border-bottom:1px solid var(--line)}
+.qh h2{margin:0;font-size:22px;font-weight:600}
+.qh h2 small{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-top:2px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{border:1.5px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.badge.done{background:#1c64d8;border-color:#1c64d8;color:#fff;border-radius:6px}
+.badge.lvl1{border-color:var(--ok);color:var(--ok)}.badge.lvl2{border-color:#c98a00;color:#c98a00}.badge.lvl3{border-color:var(--bad);color:var(--bad)}
+.qb{padding:clamp(18px,3vw,28px)}
+.qtext{font-size:18px;line-height:1.45;margin:0 0 16px;font-weight:500}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:14px/1.5 'Geist Mono',monospace;margin:0 0 16px}
 code{font-family:'Geist Mono',monospace;font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 .opts{display:grid;gap:8px}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:12px 14px;font:16px/1.45 Geist,sans-serif;cursor:pointer;min-height:48px}
 .opt:hover:not(:disabled){border-color:var(--ink)}
 .opt b{font:600 14px 'Geist Mono',monospace;color:var(--mute);flex:none;padding-top:2px}
-.opt.sel{border-color:var(--acc)}
-.opt.right{border-color:var(--ok);background:var(--okbg)}
-.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
 .opt:disabled{cursor:default}
 .gap{display:flex;gap:8px;flex-wrap:wrap}
 .gap input{flex:1 1 200px;font:16px 'Geist Mono',monospace;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
@@ -46,32 +60,54 @@ code{font-family:'Geist Mono',monospace;font-size:.92em;background:var(--code);p
 .btn:disabled{opacity:.45;cursor:default}
 button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .fb{margin-top:16px;border-radius:10px;padding:14px 16px;border-left:4px solid}
-.fb.ok{background:var(--okbg);border-color:var(--ok)}
-.fb.no{background:var(--badbg);border-color:var(--bad)}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}.fb.no{background:var(--badbg);border-color:var(--bad)}
 .fb strong{display:block;font-size:17px;margin-bottom:4px}
 .fb.ok strong{color:var(--ok)}.fb.no strong{color:var(--bad)}
 .fb p{margin:6px 0 0}
-.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
-.end h2{font-size:28px;margin:0 0 6px}
+.nav{display:flex;justify-content:center;gap:10px;padding:14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.end h2{font-size:26px;margin:0 0 6px}
 .rows{display:grid;gap:10px;margin:18px 0}
-.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;font-size:15px}
-.row .track{height:8px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5em;gap:12px;align-items:center;font-size:15px}
+.row .track{margin:0}
 .row span:last-child{text-align:right;font-family:'Geist Mono',monospace}
+.verdict{border-radius:12px;padding:18px 20px;margin:0 0 18px;text-align:center}
+.verdict b{display:block;font-size:clamp(28px,5vw,42px);line-height:1.1;letter-spacing:-.01em}
+.verdict span{display:block;margin-top:6px;color:var(--ink)}
+.verdict.pass{background:var(--okbg);color:var(--ok)}.verdict.fail{background:var(--badbg);color:var(--bad)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 footer{color:var(--mute);font-size:13px}
-@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 3.5em}.row .track{grid-column:1/-1;order:3}}
+.timer{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;background:light-dark(#fff8e6,#2a2412);border:1.5px solid #e0a800;border-radius:12px;padding:10px 10px 10px 16px;margin-bottom:20px}
+.timer.warn{background:var(--badbg);border-color:var(--bad)}
+.timer.off{background:var(--card);border-color:var(--line)}
+.timer .t{font-size:16px}.timer .t b{font:600 20px 'Geist Mono',monospace;margin-right:6px}
+.timer .btn{min-height:44px;padding:10px 16px;font-size:15px}
+.closed{background:var(--code);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:15px;color:var(--mute)}
+details.mob{display:none}
+@media(max-width:820px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .side{position:static;max-height:none}
+ .scorebox{text-align:left}
+ details.mob{display:block}
+ .side{display:none}
+ details.mob[open] .side{display:block;margin-top:10px}
+ details.mob summary{list-style:none;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:600;min-height:48px;display:flex;justify-content:space-between;align-items:center}
+ details.mob summary::-webkit-details-marker{display:none}
+}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 5em}.row .track{grid-column:1/-1;order:3}}
 @media(prefers-reduced-motion:no-preference){.track i{transition:width .3s}}
 </style></head><body>
 
 <div class="band"><div class="wrap">
 <header>
-<h1>Quiz Programmieren I</h1>
-<p>Übe die Inhalte der Vorlesung von den Grundlagen bis zu Klassen. Nach jeder Antwort siehst du, ob sie richtig ist und warum.</p>
+<div><h1>Quiz Programmieren I</h1>
+<p>Übe die Inhalte der Vorlesung von den Grundlagen bis zu Klassen. Insgesamt 100 Punkte: leichte Fragen 2, mittlere 3, schwere 4 Punkte. Bestanden ab 50 Punkten. Du hast 45 Minuten Zeit.</p></div>
+<div class="scorebox"><div class="big" id="score">0</div><div id="pos"></div></div>
 </header>
-<div class="scale"><span class="big" id="score">0<small> / 0</small></span><span id="pos" style="color:var(--mute)"></span></div>
-<div class="track" id="bar"></div>
-<div class="legend"><span><span style="color:var(--ok)">●</span> richtig</span><span><span style="color:var(--bad)">●</span> falsch</span><span><span style="color:var(--line)">●</span> offen</span></div>
-<div class="chips" id="chips" role="toolbar" aria-label="Kapitel wählen"></div>
+<div class="timer" id="timer" role="timer"></div>
+<div class="layout">
+<div id="sidewrap"></div>
 <main id="main"></main>
+</div>
 </div></div>
 <div class="band" style="padding-top:0"><div class="wrap"><footer>Quiz zur Vorlesung Programmieren I (Java), Hochschule Mainz. Dein Fortschritt wird nur in diesem Browser gespeichert.</footer></div></div>
 
@@ -123,79 +159,121 @@ const Q=[
 {k:"Klassen",t:"mc",q:"Was gilt für eine <code>static</code>-Variable einer Klasse?",o:["Jedes Objekt hat seine eigene Kopie","Alle Objekte der Klasse teilen sich denselben Wert","Ihr Wert kann nie geändert werden","Sie ist nur im Konstruktor sichtbar"],c:1,e:"Eine static-Variable gehört zur Klasse, nicht zum einzelnen Objekt. Ändert ein Objekt den Wert, sehen alle anderen Objekte den neuen Wert. Typisches Beispiel: ein Zähler für erzeugte Objekte."},
 {k:"Klassen",t:"mc",q:"Wofür steht <code>this</code> in <code>this.radius = radius;</code>?",o:["Für die Klasse selbst","Für das aktuelle Objekt, um das Datenfeld vom gleichnamigen Parameter zu unterscheiden","Für den Konstruktor","Für eine static-Variable"],c:1,e:"Heißen Parameter und Datenfeld gleich, verdeckt der Parameter das Datenfeld. <code>this.radius</code> meint das Datenfeld des aktuellen Objekts, <code>radius</code> allein meint den Parameter."}
 ];
-const K=["Alle",...new Set(Q.map(x=>x.k))];
-const KEY="progI-quiz-v1";
-let st={ans:{},i:0,k:"Alle"};
+// Punkte nach Schwierigkeit: 1 = leicht, 2 = mittel, 3 = schwer
+const L=[1,1,2,1,1, 2,1,2,2, 2,2,2,2,2,2, 2,2,1,2, 1,2,2,3,2, 1,2,3,2, 1,3,2, 2,1,1,2,2];
+const PTS=[0,2,3,4];
+Q.forEach((q,i)=>{q.l=L[i]||1;q.p=PTS[q.l];q.n=i});
+const LVL=["","Leicht","Mittel","Schwer"];
+const K=[...new Set(Q.map(x=>x.k))];
+const KEY="progI-quiz-v2";
+const PASS=0.5;
+const MAX=Q.reduce((s,q)=>s+q.p,0);
+const LIMIT=45*60*1000; // Zeitlimit: 45 Minuten
+const fresh=()=>({ans:{},i:0,end:false,closed:false,why:"",t0:Date.now()});
+let st=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.ans)st=s}catch(e){}
+if(!st.t0)st.t0=Date.now();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>s.trim().replace(/\s+/g," ").replace(/^["']|["']$/g,"").toLowerCase();
-const list=()=>Q.map((q,n)=>({...q,n})).filter(q=>st.k==="Alle"||q.k===st.k);
 const typ={mc:"Multiple Choice",gap:"Lückentext",out:"Ausgabe bestimmen"};
 const $=id=>document.getElementById(id);
+const pts=()=>Q.reduce((s,q)=>s+(st.ans[q.n]&&st.ans[q.n].ok?q.p:0),0);
+const lost=()=>Q.reduce((s,q)=>s+(st.ans[q.n]&&!st.ans[q.n].ok?q.p:0),0);
+const nDone=()=>Q.filter(q=>st.ans[q.n]).length;
 
-function head(){
-  const L=list(),done=L.filter(q=>st.ans[q.n]),ok=done.filter(q=>st.ans[q.n].ok).length,bad=done.length-ok;
-  $("score").innerHTML=ok+"<small> / "+L.length+"</small>";
-  $("pos").textContent=done.length+" von "+L.length+" beantwortet";
-  $("bar").innerHTML='<i class="g" style="width:'+(ok/L.length*100)+'%"></i><i class="r" style="width:'+(bad/L.length*100)+'%"></i>';
-  $("chips").innerHTML=K.map(k=>'<button aria-pressed="'+(k===st.k)+'" data-k="'+esc(k)+'">'+esc(k)+'</button>').join("");
+function sidebar(){
+  const g=K.map(k=>{const qs=Q.filter(q=>q.k===k);const got=qs.reduce((s,q)=>s+(st.ans[q.n]&&st.ans[q.n].ok?q.p:0),0),mx=qs.reduce((s,q)=>s+q.p,0);
+    return '<div class="grp"><div><span>'+esc(k)+'</span><span>'+got+'/'+mx+' P.</span></div>'+qs.map(q=>{const a=st.ans[q.n];
+      const lbl=q.q.replace(/<pre>[\s\S]*?<\/pre>/g,"").replace(/<[^>]+>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">");
+      return '<button class="it" data-go="'+q.n+'" aria-current="'+(!st.end&&q.n===st.i)+'"><span class="dot'+(a?(a.ok?" ok":" no"):"")+'"></span><span>Frage '+(q.n+1)+' · '+typ[q.t]+'</span><span class="pts">'+q.p+' P.</span></button>'}).join("")+'</div>'}).join("");
+  const side='<nav class="side" aria-label="Fragen"><h3>Fragen</h3><div class="track"><i class="g" style="width:'+(pts()/MAX*100)+'%"></i><i class="r" style="width:'+(lost()/MAX*100)+'%"></i></div>'+g+(nDone()||st.closed?'<button class="btn ghost" id="restart">'+(armed?'Wirklich alles löschen?':'Quiz neu starten')+'</button>':'')+'</nav>';
+  const wasOpen=!!document.querySelector("details.mob[open]");
+  $("sidewrap").innerHTML='<details class="mob"'+(wasOpen?" open":"")+'><summary><span>Fragenübersicht</span><span class="pts">'+nDone()+'/'+Q.length+' beantwortet</span></summary>'+side+'</details>'+side;
+  $("score").innerHTML=pts()+'<small> / '+MAX+' P.</small>';
+  $("pos").textContent=nDone()+" von "+Q.length+" Fragen beantwortet";
 }
 
 function fb(q,a){
-  const right=q.t==="mc"?q.o[q.c]:q.a[0];
-  return '<div class="fb '+(a.ok?"ok":"no")+'" role="status"><strong>'+(a.ok?"Richtig!":"Falsch")+'</strong>'+
-    (a.ok?"":'<p>Deine Antwort: <code>'+esc(a.v||"(leer)")+'</code><br>Richtige Antwort: <code>'+(q.t==="mc"?right:esc(right))+'</code></p>')+
-    '<p>'+q.e+'</p></div>';
+  const right=q.t==="mc"?q.o[q.c]:esc(q.a[0]);
+  return '<div class="fb '+(a.ok?"ok":"no")+'" role="status"><strong>'+(a.ok?"Richtig! +"+q.p+" "+"Punkte":"Falsch · 0 Punkte")+'</strong>'+
+    (a.ok?"":'<p>Deine Antwort: <code>'+esc(a.v||"(leer)")+'</code><br>Richtige Antwort: <code>'+right+'</code></p>')+'<p>'+q.e+'</p></div>';
 }
 
 function render(){
-  head();
-  const L=list();
-  if(st.i>=L.length){end(L);return}
-  const q=L[st.i],a=st.ans[q.n];
-  let body="";
+  sidebar();
+  if(st.end){end();return}
+  const q=Q[st.i],a=st.ans[q.n],lk=!!(a||st.closed);
+  let body=st.closed?'<div class="closed">Das Quiz ist beendet. Du kannst dir die Fragen nur noch ansehen.</div>':"";
   if(q.code)body+='<pre>'+esc(q.code)+'</pre>';
   if(q.t==="mc"){
-    body+='<div class="opts">'+q.o.map((o,j)=>{
-      let c="opt";if(a){if(j===q.c)c+=" right";else if(j===a.j)c+=" wrong"}
-      return '<button class="'+c+'" data-j="'+j+'"'+(a?" disabled":"")+'><b>'+"ABCD"[j]+'</b><span>'+o+'</span></button>'}).join("")+'</div>';
+    body+='<div class="opts">'+q.o.map((o,j)=>{let c="opt";if(a){if(j===q.c)c+=" right";else if(j===a.j)c+=" wrong"}
+      return '<button class="'+c+'" data-j="'+j+'"'+(lk?" disabled":"")+'><b>'+"ABCD"[j]+'</b><span>'+o+'</span></button>'}).join("")+'</div>';
   }else{
-    body+='<form class="gap" id="gf"><input id="gi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(q.t==="out"?"Exakte Ausgabe eingeben":"Fehlendes Wort eingeben")+'" value="'+(a?esc(a.v):"")+'"'+(a?" disabled":"")+' aria-label="Antwort"><button class="btn" type="submit"'+(a?" disabled":"")+'>Prüfen</button></form>';
+    body+='<form class="gap" id="gf"><input id="gi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(q.t==="out"?"Exakte Ausgabe eingeben":"Fehlendes Wort eingeben")+'" value="'+(a?esc(a.v):"")+'"'+(lk?" disabled":"")+' aria-label="Antwort"><button class="btn" type="submit"'+(lk?" disabled":"")+'>Antwort prüfen</button></form>';
   }
-  $("main").innerHTML='<section class="q"><div class="meta"><span><span class="tag">'+esc(q.k)+'</span> · '+typ[q.t]+'</span><span>Frage '+(st.i+1)+' von '+L.length+'</span></div><h2>'+q.q+'</h2>'+body+(a?fb(q,a):"")+
-   '<div class="nav"><button class="btn ghost" id="prev"'+(st.i===0?" disabled":"")+'>Zurück</button><button class="btn" id="next">'+(st.i===L.length-1?"Auswertung":(a?"Weiter":"Überspringen"))+'</button></div></section>';
-  const gi=$("gi");if(gi&&!a)gi.focus({preventScroll:true});
+  const last=st.i===Q.length-1;
+  $("main").innerHTML='<section class="q"><div class="qh"><h2>Frage '+(q.n+1)+'<small>'+esc(q.k)+' · '+typ[q.t]+'</small></h2><div class="badges"><span class="badge lvl'+q.l+'">'+LVL[q.l]+'</span><span class="badge">Max. '+q.p+' '+"Punkte"+'</span>'+(a?'<span class="badge done">Beantwortet</span>':'')+'</div></div>'+
+   '<div class="qb"><p class="qtext">'+q.q+'</p>'+body+(a?fb(q,a):"")+'</div>'+
+   '<div class="nav"><button class="btn ghost" id="prev"'+(st.i===0?" disabled":"")+'>‹ Vorherige Frage</button><button class="btn'+(a?"":" ghost")+'" id="next">'+(last?(st.closed?"Zur Auswertung":"Quiz abgeben"):"Nächste Frage ›")+'</button></div></section>';
 }
 
 function answer(q,v,j){
+  if(st.closed)return;
   const ok=q.t==="mc"?j===q.c:q.a.some(x=>norm(x)===norm(v));
   st.ans[q.n]={ok,v:q.t==="mc"?q.o[j].replace(/<[^>]+>/g,""):v.trim(),j};
   save();render();
 }
 
-function end(L){
-  const done=L.filter(q=>st.ans[q.n]),ok=done.filter(q=>st.ans[q.n].ok).length,p=Math.round(ok/L.length*100);
-  const ks=[...new Set(L.map(q=>q.k))];
-  const rows=ks.map(k=>{const qs=L.filter(q=>q.k===k),r=qs.filter(q=>st.ans[q.n]&&st.ans[q.n].ok).length;
-    return '<div class="row"><span>'+esc(k)+'</span><div class="track"><i class="g" style="width:'+(r/qs.length*100)+'%"></i></div><span>'+r+'/'+qs.length+'</span></div>'}).join("");
-  const msg=p>=80?"Sehr gut, du bist fast klausurbereit.":p>=50?"Solide Basis. Wiederhole die Kapitel mit kurzen Balken.":"Noch nicht sicher. Geh die Kapitel mit kurzen Balken in den Folien nochmal durch.";
-  $("main").innerHTML='<section class="q end"><h2>'+ok+' von '+L.length+' richtig ('+p+' %)</h2><p>'+msg+(done.length<L.length?' Du hast '+(L.length-done.length)+' Fragen übersprungen.':'')+'</p><div class="rows">'+rows+'</div><div class="nav"><button class="btn ghost" id="wrong">Falsche wiederholen</button><button class="btn" id="reset">Neu starten</button></div></section>';
+let shown="",armed=false,armedF=false;
+const close=why=>{st.closed=true;st.why=why;st.end=true;armedF=false;save();render();tick();top()};
+const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+function tick(){
+  const el=$("timer");if(!el)return;
+  if(st.closed){el.className="timer off";el.innerHTML='<span class="t">'+(st.why==="time"?"Die Zeit ist abgelaufen.":"Quiz beendet.")+' Ergebnis: '+pts()+' von '+MAX+' Punkten</span>';return}
+  const left=st.t0+LIMIT-Date.now();
+  if(left<=0){close("time");return}
+  const e=new Date(st.t0+LIMIT),hm=String(e.getHours()).padStart(2,"0")+":"+String(e.getMinutes()).padStart(2,"0");
+  el.className="timer"+(left<5*60*1000?" warn":"");
+  const html='<span class="t"><b>'+mmss(left)+'</b> übrig · Endet um '+hm+' Uhr</span><button class="btn'+(armedF?'':' ghost')+'" id="finish">'+(armedF?'Wirklich beenden?':'Quiz beenden')+'</button>';
+  if(el.innerHTML!==html)el.innerHTML=html;
 }
-
+function end(){
+  const got=pts(),p=Math.round(got/MAX*100),need=Math.ceil(MAX*PASS),pass=got>=need,all=got===MAX;
+  const ttl=all?"Herzlichen Glückwunsch, alles richtig!":pass?"Bestanden!":"Noch nicht bestanden";
+  const sub=all?"Du hast jede Frage richtig beantwortet. Stark!":pass?(p>=80?"Sehr gut, du bist fast klausurbereit.":"Glückwunsch! Wiederhole noch die Kapitel mit kurzen Balken."):"Dir fehlen noch "+(need-got)+" Punkte. Wiederhole die falschen Fragen und versuch es nochmal.";
+  const rows=K.map(k=>{const qs=Q.filter(q=>q.k===k),r=qs.reduce((s,q)=>s+(st.ans[q.n]&&st.ans[q.n].ok?q.p:0),0),mx=qs.reduce((s,q)=>s+q.p,0);
+    return '<div class="row"><span>'+esc(k)+'</span><div class="track"><i class="g" style="width:'+(r/mx*100)+'%"></i></div><span>'+r+'/'+mx+' P.</span></div>'}).join("");
+  const skipped=Q.length-nDone();
+  $("main").innerHTML='<section class="q end"><div class="qb"><div class="verdict '+(pass?"pass":"fail")+'"><b>'+ttl+'</b><span>'+sub+'</span></div><h2>'+got+' von '+MAX+' Punkten ('+p+' %)</h2><p>'+(st.why==="time"?'<b>Die Zeit ist abgelaufen.</b> ':st.why==="stop"?'Du hast das Quiz selbst beendet. ':'')+'Bestanden ab '+need+' Punkten.'+(skipped?' '+skipped+' Fragen sind noch unbeantwortet.':'')+'</p><div class="rows">'+rows+'</div></div><div class="nav"><button class="btn ghost" id="wrong"'+(all?" hidden":"")+'>Nur falsche wiederholen</button><button class="btn" id="reset">Quiz neu starten</button></div></section>';
+  if(p>=80&&shown!==got+"/"+MAX){shown=got+"/"+MAX;confetti(all?220:90)}
+}
+function confetti(n){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=document.createElement("canvas");c.id="fx";document.body.appendChild(c);
+  const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,col=["#ff4f00","#0b7a3b","#ffc400","#2e6fe0","#e3120b","#4ade80"];
+  const ps=Array.from({length:n},()=>({x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,s:6+Math.random()*6,c:col[Math.floor(Math.random()*col.length)]}));
+  const t0=performance.now();
+  (function f(t){x.clearRect(0,0,W,H);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}
+    if(t-t0<3500)requestAnimationFrame(f);else c.remove()})(t0);
+}
+const top=()=>{const m=$("main");if(m.getBoundingClientRect().top<0)m.scrollIntoView({block:"start"})};
 document.addEventListener("click",ev=>{
   const t=ev.target.closest("button");if(!t)return;
-  const L=list();
-  if(t.dataset.k!==undefined){st.k=t.dataset.k;st.i=0;save();render();return}
-  if(t.dataset.j!==undefined){answer(L[st.i],"",+t.dataset.j);return}
-  if(t.id==="next"){st.i++;save();render();window.scrollTo({top:$("chips").offsetTop-10})}
+  if(t.dataset.go!==undefined){st.i=+t.dataset.go;st.end=false;const d=document.querySelector("details.mob");if(d)d.open=false;save();render();top();return}
+  if(t.dataset.j!==undefined){answer(Q[st.i],"",+t.dataset.j);return}
+  if(t.id!=="finish"&&armedF){armedF=false;tick()}
+  if(t.id==="next"){if(st.i===Q.length-1){if(st.closed){st.end=true;save();render();top()}else close("done")}else{st.i++;save();render();top()}}
   if(t.id==="prev"){st.i=Math.max(0,st.i-1);save();render()}
-  if(t.id==="reset"){L.forEach(q=>delete st.ans[q.n]);st.i=0;save();render()}
-  if(t.id==="wrong"){L.forEach(q=>{if(st.ans[q.n]&&!st.ans[q.n].ok)delete st.ans[q.n]});const f=L.findIndex(q=>!st.ans[q.n]);st.i=f<0?0:f;save();render()}
+  if(t.id==="finish"){if(!armedF){armedF=true;tick();return}close("stop")}
+  if(t.id!=="restart"&&armed){armed=false;sidebar()}
+  if(t.id==="restart"){if(!armed){armed=true;sidebar();return}armed=false;t.id="reset"}
+  if(t.id==="reset"){st=fresh();shown="";save();render();tick();top()}
+  if(t.id==="wrong"){Q.forEach(q=>{if(st.ans[q.n]&&!st.ans[q.n].ok)delete st.ans[q.n]});const f=Q.findIndex(q=>!st.ans[q.n]);st.i=f<0?0:f;st.end=false;st.closed=false;st.why="";st.t0=Date.now();save();render();tick();top()}
 });
-document.addEventListener("submit",ev=>{ev.preventDefault();const v=$("gi").value;if(!v.trim())return;answer(list()[st.i],v)});
-document.addEventListener("keydown",ev=>{if(ev.target.tagName==="INPUT")return;const L=list(),q=L[st.i];if(q&&q.t==="mc"&&!st.ans[q.n]&&/^[a-dA-D1-4]$/.test(ev.key)){const j=isNaN(ev.key)?"abcd".indexOf(ev.key.toLowerCase()):+ev.key-1;answer(q,"",j)}});
-render();
+document.addEventListener("submit",ev=>{ev.preventDefault();const v=$("gi").value;if(!v.trim())return;answer(Q[st.i],v)});
+document.addEventListener("keydown",ev=>{if(ev.target.tagName==="INPUT"||st.end||st.closed)return;const q=Q[st.i];if(q.t==="mc"&&!st.ans[q.n]&&/^[a-dA-D1-4]$/.test(ev.key)){const j=isNaN(ev.key)?"abcd".indexOf(ev.key.toLowerCase()):+ev.key-1;answer(q,"",j)}});
+render();tick();setInterval(tick,1000);
 }
 </script>
 </body></html>
